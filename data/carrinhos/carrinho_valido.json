@@ -1,0 +1,8 @@
+{
+  "produtos": [
+    {
+      "idProduto": "abc123",
+      "quantidade": 1
+    }
+  ]
+}

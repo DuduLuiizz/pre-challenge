@@ -1,0 +1,1304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-10-03T12:50:44.357071" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Suites" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\test_suites">
+<suite id="s1-s1" name="Login Tests" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\test_suites\login_tests.robot">
+<test id="s1-s1-t1" name="TC01 Login com credenciais válidas" line="9">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:45.067175" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_valido.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_valido.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:45.068079" level="INFO">${content} = {
+  "email": "carlos@exemplo.com",
+  "password": "ABC123"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:45.066687" elapsed="0.001492"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:45.069167" level="INFO">${json} = {'email': 'carlos@exemplo.com', 'password': 'ABC123'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:45.068594" elapsed="0.000663"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:45.069440" elapsed="0.000212"/>
+</return>
+<msg time="2025-10-03T12:50:45.070259" level="INFO">${payload} = {'email': 'carlos@exemplo.com', 'password': 'ABC123'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_valido.json</arg>
+<status status="PASS" start="2025-10-03T12:50:45.065008" elapsed="0.005345"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:46.073891" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:45.072521" elapsed="1.001533"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:47.231040" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '53', 'Content-Type': 'application/json'} 
+ body=b'{"email": "carlos@exemplo.com", "password": "ABC123"}' 
+ </msg>
+<msg time="2025-10-03T12:50:47.231257" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '2623784c8c5e1d47e67418df90353733;o=1', 'date': 'Fri, 03 Oct 2025 15:50:48 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:47.231458" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:46.074301" elapsed="1.157200"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:47.231614" elapsed="0.000076"/>
+</return>
+<msg time="2025-10-03T12:50:47.232049" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:45.071395" elapsed="2.160768"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:47.234385" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:50:47.234620" level="FAIL">401 != 200</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:50:47.233494" elapsed="0.001381">401 != 200</status>
+</kw>
+<arg>${resp}</arg>
+<arg>200</arg>
+<status status="FAIL" start="2025-10-03T12:50:47.232831" elapsed="0.002283">401 != 200</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:50:47.235593" elapsed="0.000050"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>authorization</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-03T12:50:47.235988" elapsed="0.000041"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:50:45.063727" elapsed="2.172674">401 != 200</status>
+</test>
+<test id="s1-s1-t2" name="TC02 Login com senha incorreta" line="16">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:47.240632" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_errada.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_errada.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:47.241564" level="INFO">${content} = {
+  "email": "carlos@exemplo.com",
+  "password": "123456"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:47.240266" elapsed="0.001378"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:47.242352" level="INFO">${json} = {'email': 'carlos@exemplo.com', 'password': '123456'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:47.241926" elapsed="0.000491"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:47.242520" elapsed="0.000093"/>
+</return>
+<msg time="2025-10-03T12:50:47.242899" level="INFO">${payload} = {'email': 'carlos@exemplo.com', 'password': '123456'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_senha_errada.json</arg>
+<status status="PASS" start="2025-10-03T12:50:47.238982" elapsed="0.003970"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:48.245349" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:47.244529" elapsed="1.001046"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:49.185693" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '53', 'Content-Type': 'application/json'} 
+ body=b'{"email": "carlos@exemplo.com", "password": "123456"}' 
+ </msg>
+<msg time="2025-10-03T12:50:49.185814" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '2c0d6174a466e9d91318ed902b0dbae5', 'date': 'Fri, 03 Oct 2025 15:50:50 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:49.186216" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:48.245916" elapsed="0.940348"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:49.186373" elapsed="0.000054"/>
+</return>
+<msg time="2025-10-03T12:50:49.186620" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:47.243907" elapsed="1.942748"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:49.188490" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:50:49.187714" elapsed="0.000884"/>
+</kw>
+<arg>${resp}</arg>
+<arg>401</arg>
+<status status="PASS" start="2025-10-03T12:50:49.187135" elapsed="0.001577"/>
+</kw>
+<kw name="Get Json Body" owner="common">
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:49.193552" level="INFO">${body} = {'message': 'Email e/ou senha inválidos'}</msg>
+<var>${body}</var>
+<arg>${resp.content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:49.189662" elapsed="0.003959"/>
+</kw>
+<return>
+<value>${body}</value>
+<status status="PASS" start="2025-10-03T12:50:49.193751" elapsed="0.000092"/>
+</return>
+<msg time="2025-10-03T12:50:49.194172" level="INFO">${body} = {'message': 'Email e/ou senha inválidos'}</msg>
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="PASS" start="2025-10-03T12:50:49.189154" elapsed="0.005106"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${body}[message]</arg>
+<arg>Email e/ou senha inválidos</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-10-03T12:50:49.194719" elapsed="0.000396"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:50:47.237942" elapsed="1.957602"/>
+</test>
+<test id="s1-s1-t3" name="TC03 Login com usuário inexistente" line="24">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:49.197968" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_usuario_inexistente.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_usuario_inexistente.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:49.198528" level="INFO">${content} = {
+  "email": "carlos.freitas@exemplo.com",
+  "password": "123456"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:49.197762" elapsed="0.000821"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:49.199134" level="INFO">${json} = {'email': 'carlos.freitas@exemplo.com', 'password': '123456'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:49.198808" elapsed="0.000383"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:49.199339" elapsed="0.000094"/>
+</return>
+<msg time="2025-10-03T12:50:49.199744" level="INFO">${payload} = {'email': 'carlos.freitas@exemplo.com', 'password': '123456'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_usuario_inexistente.json</arg>
+<status status="PASS" start="2025-10-03T12:50:49.197264" elapsed="0.002551"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:50.202071" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:49.201221" elapsed="1.000981"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:51.289264" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '61', 'Content-Type': 'application/json'} 
+ body=b'{"email": "carlos.freitas@exemplo.com", "password": "123456"}' 
+ </msg>
+<msg time="2025-10-03T12:50:51.289462" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '8041695b7cceeb4e05bb3d0edd7d65c0', 'date': 'Fri, 03 Oct 2025 15:50:52 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:51.289806" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:50.202408" elapsed="1.087470"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:51.290011" elapsed="0.000083"/>
+</return>
+<msg time="2025-10-03T12:50:51.290438" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:49.200672" elapsed="2.089828"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:51.296747" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:50:51.295701" elapsed="0.001224"/>
+</kw>
+<arg>${resp}</arg>
+<arg>401</arg>
+<status status="PASS" start="2025-10-03T12:50:51.294882" elapsed="0.002203"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:50:49.196489" elapsed="2.103400"/>
+</test>
+<test id="s1-s1-t4" name="TC04 Login com e-mail de provedor bloqueado" line="29">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:51.308492" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_email_gmail.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_email_gmail.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:51.309319" level="INFO">${content} = {
+  "email": "maria.betania@gmail.com",
+  "password": "123ABC"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:51.308138" elapsed="0.001267"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:51.310229" level="INFO">${json} = {'email': 'maria.betania@gmail.com', 'password': '123ABC'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:51.309704" elapsed="0.000604"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:51.310442" elapsed="0.000079"/>
+</return>
+<msg time="2025-10-03T12:50:51.310814" level="INFO">${payload} = {'email': 'maria.betania@gmail.com', 'password': '123ABC'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_email_gmail.json</arg>
+<status status="PASS" start="2025-10-03T12:50:51.307344" elapsed="0.003533"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:52.313638" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:51.312669" elapsed="1.001156"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:53.333061" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '58', 'Content-Type': 'application/json'} 
+ body=b'{"email": "maria.betania@gmail.com", "password": "123ABC"}' 
+ </msg>
+<msg time="2025-10-03T12:50:53.333211" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'd5cdeea5d4bd4f57a4ff69ce8634edfb', 'date': 'Fri, 03 Oct 2025 15:50:54 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:53.333451" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:52.314327" elapsed="1.019183"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:53.333702" elapsed="0.000098"/>
+</return>
+<msg time="2025-10-03T12:50:53.334123" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:51.311953" elapsed="2.022224"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:53.336005" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:50:53.335257" elapsed="0.000831"/>
+</kw>
+<arg>${resp}</arg>
+<arg>401</arg>
+<status status="PASS" start="2025-10-03T12:50:53.334649" elapsed="0.001532"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:50:51.304974" elapsed="2.031555"/>
+</test>
+<test id="s1-s1-t5" name="TC05 Login com campos vazios" line="34">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:53.338770" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_campos_vazios.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_campos_vazios.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:53.339315" level="INFO">${content} = {
+  "email": "",
+  "password": ""
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:53.338551" elapsed="0.000816"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:53.339830" level="INFO">${json} = {'email': '', 'password': ''}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:53.339577" elapsed="0.000290"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:53.339943" elapsed="0.000059"/>
+</return>
+<msg time="2025-10-03T12:50:53.340177" level="INFO">${payload} = {'email': '', 'password': ''}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_campos_vazios.json</arg>
+<status status="PASS" start="2025-10-03T12:50:53.338085" elapsed="0.002124"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:54.341858" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:53.341238" elapsed="1.000823"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:55.449283" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '29', 'Content-Type': 'application/json'} 
+ body=b'{"email": "", "password": ""}' 
+ </msg>
+<msg time="2025-10-03T12:50:55.449441" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=400, reason=Bad Request 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'af80886c157eaaf776b50b6fd2233311', 'date': 'Fri, 03 Oct 2025 15:50:56 GMT', 'server': 'Google Frontend', 'Content-Length': '104'} 
+ body={
+    "email": "email não pode ficar em branco",
+    "password": "password não pode ficar em branco"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:55.449692" level="INFO">${resp} = &lt;Response [400]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:54.342393" elapsed="1.107348"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:55.449857" elapsed="0.000068"/>
+</return>
+<msg time="2025-10-03T12:50:55.450242" level="INFO">${resp} = &lt;Response [400]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:53.340627" elapsed="2.109672"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:55.452870" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:50:55.451860" elapsed="0.001153"/>
+</kw>
+<arg>${resp}</arg>
+<arg>400</arg>
+<status status="PASS" start="2025-10-03T12:50:55.450933" elapsed="0.002226"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:50:53.337342" elapsed="2.116259"/>
+</test>
+<test id="s1-s1-t6" name="TC08 Login com senha mínima (5 caracteres)" line="39">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:55.457434" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_min.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_min.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:55.458121" level="INFO">${content} = {
+  "email": "ana@teste.com",
+  "password": "12345"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:55.457044" elapsed="0.001146"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:55.458983" level="INFO">${json} = {'email': 'ana@teste.com', 'password': '12345'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:55.458477" elapsed="0.000572"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:55.459268" elapsed="0.000088"/>
+</return>
+<msg time="2025-10-03T12:50:55.459730" level="INFO">${payload} = {'email': 'ana@teste.com', 'password': '12345'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_senha_min.json</arg>
+<status status="PASS" start="2025-10-03T12:50:55.456161" elapsed="0.003645"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:56.461835" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:55.461193" elapsed="1.000848"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:57.568368" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '47', 'Content-Type': 'application/json'} 
+ body=b'{"email": "ana@teste.com", "password": "12345"}' 
+ </msg>
+<msg time="2025-10-03T12:50:57.568552" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '21433bf6ebf90294b973242a972ed1a1;o=1', 'date': 'Fri, 03 Oct 2025 15:50:58 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:57.568810" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:56.462370" elapsed="1.106511"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:57.569002" elapsed="0.000063"/>
+</return>
+<msg time="2025-10-03T12:50:57.569293" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:55.460378" elapsed="2.108953"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:57.571307" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:50:57.571461" level="FAIL">401 != 200</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:50:57.570568" elapsed="0.001002">401 != 200</status>
+</kw>
+<arg>${resp}</arg>
+<arg>200</arg>
+<status status="FAIL" start="2025-10-03T12:50:57.569988" elapsed="0.001743">401 != 200</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:50:57.572197" elapsed="0.000045"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>authorization</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-03T12:50:57.572531" elapsed="0.000031"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:50:55.455061" elapsed="2.117839">401 != 200</status>
+</test>
+<test id="s1-s1-t7" name="TC09 Login com senha máxima (10 caracteres)" line="46">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:57.575098" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_max.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_max.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:57.575577" level="INFO">${content} = {
+  "email": "marcos@teste.com",
+  "password": "1234567890"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:57.574908" elapsed="0.000717"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:57.576023" level="INFO">${json} = {'email': 'marcos@teste.com', 'password': '1234567890'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:57.575799" elapsed="0.000266"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:57.576130" elapsed="0.000045"/>
+</return>
+<msg time="2025-10-03T12:50:57.576321" level="INFO">${payload} = {'email': 'marcos@teste.com', 'password': '1234567890'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_senha_max.json</arg>
+<status status="PASS" start="2025-10-03T12:50:57.574504" elapsed="0.001843"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:50:58.577497" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:57.577205" elapsed="1.000432"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:50:59.618882" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '55', 'Content-Type': 'application/json'} 
+ body=b'{"email": "marcos@teste.com", "password": "1234567890"}' 
+ </msg>
+<msg time="2025-10-03T12:50:59.618990" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'cfa23e8b7539d3a93981afc774ba94ea', 'date': 'Fri, 03 Oct 2025 15:51:00 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:50:59.620821" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:50:58.577873" elapsed="1.043019"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:50:59.620978" elapsed="0.000047"/>
+</return>
+<msg time="2025-10-03T12:50:59.621190" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:57.576773" elapsed="2.044447"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:50:59.623085" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:50:59.623312" level="FAIL">401 != 200</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:50:59.622196" elapsed="0.001236">401 != 200</status>
+</kw>
+<arg>${resp}</arg>
+<arg>200</arg>
+<status status="FAIL" start="2025-10-03T12:50:59.621686" elapsed="0.002204">401 != 200</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:50:59.624708" elapsed="0.000066"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>authorization</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-03T12:50:59.625163" elapsed="0.000063"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:50:57.573783" elapsed="2.051902">401 != 200</status>
+</test>
+<test id="s1-s1-t8" name="TC10 Login com senha acima do limite (11 caracteres)" line="53">
+<kw name="Load JSON From File" owner="common">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2025-10-03T12:50:59.628441" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_acima_limite.json"&gt;C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\data\login\login_senha_acima_limite.json&lt;/a&gt;'.</msg>
+<msg time="2025-10-03T12:50:59.629077" level="INFO">${content} = {
+  "email": "marcos@teste.com",
+  "password": "12345678901"
+}
+</msg>
+<var>${content}</var>
+<arg>${file_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2025-10-03T12:50:59.628180" elapsed="0.000956"/>
+</kw>
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:50:59.629621" level="INFO">${json} = {'email': 'marcos@teste.com', 'password': '12345678901'}</msg>
+<var>${json}</var>
+<arg>${content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:50:59.629350" elapsed="0.000315"/>
+</kw>
+<return>
+<value>${json}</value>
+<status status="PASS" start="2025-10-03T12:50:59.629737" elapsed="0.000049"/>
+</return>
+<msg time="2025-10-03T12:50:59.629947" level="INFO">${payload} = {'email': 'marcos@teste.com', 'password': '12345678901'}</msg>
+<var>${payload}</var>
+<arg>${EXECDIR}/data/login/login_senha_acima_limite.json</arg>
+<status status="PASS" start="2025-10-03T12:50:59.627654" elapsed="0.002330"/>
+</kw>
+<kw name="Login User" owner="login_keywords">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-03T12:51:00.632297" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-03T12:50:59.631094" elapsed="1.001343"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:01.676758" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '56', 'Content-Type': 'application/json'} 
+ body=b'{"email": "marcos@teste.com", "password": "12345678901"}' 
+ </msg>
+<msg time="2025-10-03T12:51:01.676919" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=401, reason=Unauthorized 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '14ddb638a6147827ca0c29bdc0a303b8', 'date': 'Fri, 03 Oct 2025 15:51:02 GMT', 'server': 'Google Frontend', 'Content-Length': '48'} 
+ body={
+    "message": "Email e/ou senha inválidos"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:01.677129" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/login</arg>
+<arg>json=${login_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:00.632635" elapsed="1.044537"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:01.677285" elapsed="0.000066"/>
+</return>
+<msg time="2025-10-03T12:51:01.677583" level="INFO">${resp} = &lt;Response [401]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:50:59.630506" elapsed="2.047115"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:01.679969" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:51:01.679154" elapsed="0.000917"/>
+</kw>
+<arg>${resp}</arg>
+<arg>401</arg>
+<status status="PASS" start="2025-10-03T12:51:01.678310" elapsed="0.001874"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:50:59.626790" elapsed="2.053728"/>
+</test>
+<status status="FAIL" start="2025-10-03T12:50:44.536665" elapsed="17.145052"/>
+</suite>
+<suite id="s1-s2" name="Usuario Tests" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\robot_tests\test_suites\usuario_tests.robot">
+<test id="s1-s2-t1" name="TC01 Cadastro de usuário com dados válidos" line="8">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2025-10-03T12:51:01.697734" level="INFO">${timestamp} = 20251003125101</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d%H%M%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2025-10-03T12:51:01.697295" elapsed="0.000490"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-03T12:51:01.698488" level="INFO">${unique_email} = user20251003125101@test.com</msg>
+<var>${unique_email}</var>
+<arg>user${timestamp}@test.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-03T12:51:01.698195" elapsed="0.000340"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:01.699356" level="INFO">${payload} = {'nome': 'Test User', 'email': 'user20251003125101@test.com', 'password': '12345', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=${unique_email}</arg>
+<arg>password=12345</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:01.698911" elapsed="0.000488"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:02.683943" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '108', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "user20251003125101@test.com", "password": "12345", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:02.684065" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '287b35271627b88cb6976cec4d11cd3d', 'date': 'Fri, 03 Oct 2025 15:51:03 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "RjfYQw30zW45kwUp"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:02.684247" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:01.700479" elapsed="0.983808"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:02.684408" elapsed="0.000063"/>
+</return>
+<msg time="2025-10-03T12:51:02.684773" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:01.699935" elapsed="0.984879"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:02.686986" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:51:02.685913" elapsed="0.001217"/>
+</kw>
+<arg>${resp}</arg>
+<arg>201</arg>
+<status status="PASS" start="2025-10-03T12:51:02.685284" elapsed="0.001999"/>
+</kw>
+<kw name="Get Json Body" owner="common">
+<kw name="Convert String To Json" owner="JSONLibrary">
+<msg time="2025-10-03T12:51:02.689839" level="INFO">${body} = {'message': 'Cadastro realizado com sucesso', '_id': 'RjfYQw30zW45kwUp'}</msg>
+<var>${body}</var>
+<arg>${resp.content}</arg>
+<doc>Convert String to JSON object</doc>
+<status status="PASS" start="2025-10-03T12:51:02.688715" elapsed="0.001203"/>
+</kw>
+<return>
+<value>${body}</value>
+<status status="PASS" start="2025-10-03T12:51:02.690047" elapsed="0.000078"/>
+</return>
+<msg time="2025-10-03T12:51:02.690436" level="INFO">${body} = {'message': 'Cadastro realizado com sucesso', '_id': 'RjfYQw30zW45kwUp'}</msg>
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="PASS" start="2025-10-03T12:51:02.687973" elapsed="0.002529"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>_id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2025-10-03T12:51:02.690953" elapsed="0.000308"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:51:01.696472" elapsed="0.995154"/>
+</test>
+<test id="s1-s2-t2" name="TC02 Cadastro com e-mail já existente" line="17">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:02.694157" level="INFO">${payload} = {'nome': 'Test User', 'email': 'carlos@exemplo.com', 'password': '12345', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=carlos@exemplo.com</arg>
+<arg>password=12345</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:02.693677" elapsed="0.000543"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:03.677299" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '99', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "carlos@exemplo.com", "password": "12345", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:03.677456" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'b14958c0735f008ede75cb37a00503c0', 'date': 'Fri, 03 Oct 2025 15:51:04 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "14bKUoVYhdHBXrhp"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:03.677655" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:02.695417" elapsed="0.982279"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:03.677817" elapsed="0.000071"/>
+</return>
+<msg time="2025-10-03T12:51:03.678152" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:02.694712" elapsed="0.983482"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:03.680501" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:51:03.680711" level="FAIL">201 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:51:03.679513" elapsed="0.001362">201 != 400</status>
+</kw>
+<arg>${resp}</arg>
+<arg>400</arg>
+<status status="FAIL" start="2025-10-03T12:51:03.678726" elapsed="0.002418">201 != 400</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:51:03.681760" elapsed="0.000081"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body}[message]</arg>
+<arg>já está sendo usado</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2025-10-03T12:51:03.682255" elapsed="0.000048"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:51:02.692733" elapsed="0.989998">201 != 400</status>
+</test>
+<test id="s1-s2-t3" name="TC03 Cadastro com e-mail de provedor bloqueado (Gmail)" line="24">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:03.685708" level="INFO">${payload} = {'nome': 'Test User', 'email': 'test@gmail.com', 'password': '12345', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=test@gmail.com</arg>
+<arg>password=12345</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:03.685231" elapsed="0.000541"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:04.719226" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '95', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "test@gmail.com", "password": "12345", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:04.719473" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '438a79cc40e2e8bd7cc943628d99aa42', 'date': 'Fri, 03 Oct 2025 15:51:05 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "E2ufelibG9LoC22G"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:04.719737" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:03.687210" elapsed="1.032599"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:04.719948" elapsed="0.000071"/>
+</return>
+<msg time="2025-10-03T12:51:04.720439" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:03.686512" elapsed="1.034029"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:04.722721" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:51:04.722889" level="FAIL">201 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:51:04.721914" elapsed="0.001088">201 != 400</status>
+</kw>
+<arg>${resp}</arg>
+<arg>400</arg>
+<status status="FAIL" start="2025-10-03T12:51:04.721321" elapsed="0.001876">201 != 400</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:51:04.730884" elapsed="0.000075"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body}[message]</arg>
+<arg>não é permitido</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2025-10-03T12:51:04.731374" elapsed="0.000048"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:51:03.684051" elapsed="1.047790">201 != 400</status>
+</test>
+<test id="s1-s2-t4" name="TC04 Cadastro com senha inválida (menos de 5 caracteres)" line="31">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2025-10-03T12:51:04.734721" level="INFO">${timestamp} = 20251003125104</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d%H%M%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2025-10-03T12:51:04.734328" elapsed="0.000446"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-03T12:51:04.735566" level="INFO">${unique_email} = user20251003125104@test.com</msg>
+<var>${unique_email}</var>
+<arg>user${timestamp}@test.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-03T12:51:04.735187" elapsed="0.000434"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:04.736620" level="INFO">${payload} = {'nome': 'Test User', 'email': 'user20251003125104@test.com', 'password': '123', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=${unique_email}</arg>
+<arg>password=123</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:04.736089" elapsed="0.000593"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:05.741514" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '106', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "user20251003125104@test.com", "password": "123", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:05.741645" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'a741ac46f57ef4831df7235b8e5f275b', 'date': 'Fri, 03 Oct 2025 15:51:06 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "cl1sG5UdQMyBL801"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:05.741834" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:04.737691" elapsed="1.004195"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:05.742000" elapsed="0.000066"/>
+</return>
+<msg time="2025-10-03T12:51:05.742322" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:04.737193" elapsed="1.005171"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:05.744328" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:51:05.744503" level="FAIL">201 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:51:05.743494" elapsed="0.001111">201 != 400</status>
+</kw>
+<arg>${resp}</arg>
+<arg>400</arg>
+<status status="FAIL" start="2025-10-03T12:51:05.742883" elapsed="0.001911">201 != 400</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:51:05.745361" elapsed="0.000059"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body}[password]</arg>
+<arg>pelo menos</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2025-10-03T12:51:05.745838" elapsed="0.000051"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:51:04.733523" elapsed="1.012986">201 != 400</status>
+</test>
+<test id="s1-s2-t5" name="TC10 Cadastro com senha no limite mínimo (5 caracteres)" line="40">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2025-10-03T12:51:05.749076" level="INFO">${timestamp} = 20251003125105</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d%H%M%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2025-10-03T12:51:05.748647" elapsed="0.000498"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-03T12:51:05.749886" level="INFO">${unique_email} = user20251003125105@test.com</msg>
+<var>${unique_email}</var>
+<arg>user${timestamp}@test.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-03T12:51:05.749538" elapsed="0.000405"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:05.750956" level="INFO">${payload} = {'nome': 'Test User', 'email': 'user20251003125105@test.com', 'password': '12345', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=${unique_email}</arg>
+<arg>password=12345</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:05.750390" elapsed="0.000646"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:06.740683" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '108', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "user20251003125105@test.com", "password": "12345", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:06.740848" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '60130e3cc8cc52fd899e6d794835883a', 'date': 'Fri, 03 Oct 2025 15:51:07 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "tCy2411tV93lKaDf"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:06.741239" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:05.752195" elapsed="0.989109"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:06.741438" elapsed="0.000071"/>
+</return>
+<msg time="2025-10-03T12:51:06.741796" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:05.751598" elapsed="0.990251"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:06.744033" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:51:06.743085" elapsed="0.001080"/>
+</kw>
+<arg>${resp}</arg>
+<arg>201</arg>
+<status status="PASS" start="2025-10-03T12:51:06.742373" elapsed="0.001947"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:51:05.747762" elapsed="0.996963"/>
+</test>
+<test id="s1-s2-t6" name="TC11 Cadastro com senha no limite máximo (10 caracteres)" line="47">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2025-10-03T12:51:06.747388" level="INFO">${timestamp} = 20251003125106</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d%H%M%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2025-10-03T12:51:06.746902" elapsed="0.000559"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-03T12:51:06.748344" level="INFO">${unique_email} = user20251003125106@test.com</msg>
+<var>${unique_email}</var>
+<arg>user${timestamp}@test.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-03T12:51:06.747950" elapsed="0.000458"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:06.749837" level="INFO">${payload} = {'nome': 'Test User', 'email': 'user20251003125106@test.com', 'password': '1234567890', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=${unique_email}</arg>
+<arg>password=1234567890</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:06.749277" elapsed="0.000626"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:07.730713" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '113', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "user20251003125106@test.com", "password": "1234567890", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:07.730854" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '84bc0ee7b9d71213176466ffc210c364;o=1', 'date': 'Fri, 03 Oct 2025 15:51:08 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "VDYsdrcAk6zTHuc2"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:07.731043" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:06.751086" elapsed="0.979996"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:07.731215" elapsed="0.000077"/>
+</return>
+<msg time="2025-10-03T12:51:07.731581" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:06.750442" elapsed="0.981187"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:07.733878" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-10-03T12:51:07.732782" elapsed="0.001294"/>
+</kw>
+<arg>${resp}</arg>
+<arg>201</arg>
+<status status="PASS" start="2025-10-03T12:51:07.732218" elapsed="0.002033"/>
+</kw>
+<status status="PASS" start="2025-10-03T12:51:06.745784" elapsed="0.988875"/>
+</test>
+<test id="s1-s2-t7" name="TC12 Cadastro com senha acima do limite (11 caracteres)" line="54">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2025-10-03T12:51:07.737029" level="INFO">${timestamp} = 20251003125107</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d%H%M%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2025-10-03T12:51:07.736597" elapsed="0.000492"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-03T12:51:07.737883" level="INFO">${unique_email} = user20251003125107@test.com</msg>
+<var>${unique_email}</var>
+<arg>user${timestamp}@test.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-03T12:51:07.737508" elapsed="0.000450"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-03T12:51:07.738876" level="INFO">${payload} = {'nome': 'Test User', 'email': 'user20251003125107@test.com', 'password': '12345678901', 'administrador': 'false'}</msg>
+<var>${payload}</var>
+<arg>nome=Test User</arg>
+<arg>email=${unique_email}</arg>
+<arg>password=12345678901</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-03T12:51:07.738389" elapsed="0.000566"/>
+</kw>
+<kw name="Create User" owner="usuario_keywords">
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-10-03T12:51:08.732399" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '114', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User", "email": "user20251003125107@test.com", "password": "12345678901", "administrador": "false"}' 
+ </msg>
+<msg time="2025-10-03T12:51:08.732533" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '96d02d00d354938cd1c59bb87368ba6a', 'date': 'Fri, 03 Oct 2025 15:51:09 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "BeLdTRilznZ7QezS"
+} 
+ </msg>
+<msg time="2025-10-03T12:51:08.732725" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${BASE_URL}/usuarios</arg>
+<arg>json=${user_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-10-03T12:51:07.740045" elapsed="0.992725"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-10-03T12:51:08.733051" elapsed="0.000059"/>
+</return>
+<msg time="2025-10-03T12:51:08.733321" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-10-03T12:51:07.739471" elapsed="0.993883"/>
+</kw>
+<kw name="Should Be Status" owner="common">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-10-03T12:51:08.735465" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2025-10-03T12:51:08.735633" level="FAIL">201 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>${expected_status}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2025-10-03T12:51:08.734694" elapsed="0.001033">201 != 400</status>
+</kw>
+<arg>${resp}</arg>
+<arg>400</arg>
+<status status="FAIL" start="2025-10-03T12:51:08.733901" elapsed="0.002013">201 != 400</status>
+</kw>
+<kw name="Get Json Body" owner="common">
+<var>${body}</var>
+<arg>${resp}</arg>
+<status status="NOT RUN" start="2025-10-03T12:51:08.736390" elapsed="0.000050"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body}[password]</arg>
+<arg>no máximo</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2025-10-03T12:51:08.736863" elapsed="0.000072"/>
+</kw>
+<status status="FAIL" start="2025-10-03T12:51:07.735665" elapsed="1.001685">201 != 400</status>
+</test>
+<status status="FAIL" start="2025-10-03T12:51:01.683112" elapsed="7.055495"/>
+</suite>
+<status status="FAIL" start="2025-10-03T12:50:44.361330" elapsed="24.380085"/>
+</suite>
+<statistics>
+<total>
+<stat pass="8" fail="7" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Suites" id="s1" pass="8" fail="7" skip="0">Test Suites</stat>
+<stat name="Login Tests" id="s1-s1" pass="5" fail="3" skip="0">Test Suites.Login Tests</stat>
+<stat name="Usuario Tests" id="s1-s2" pass="3" fail="4" skip="0">Test Suites.Usuario Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
